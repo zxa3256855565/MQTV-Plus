@@ -1,4 +1,45 @@
-# MQTV
+# MQTV-Plus
+
+> 本仓库是 [MaoLikeQvQ/MQTV](https://github.com/MaoLikeQvQ/MQTV) 的**自用增强 fork**。
+> 原项目基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) 二次开发。
+> 本项目沿用原项目的 **AGPL-3.0-or-later** 许可，保留全部原始版权与许可声明。
+
+## 这个 fork 做了什么
+
+| 改动 | 说明 |
+|---|---|
+| **修复 Docker 构建** | 上游 `next.config.mjs` 写死 `output: 'export'`，与自带 `Dockerfile` 的 `COPY --from=builder /app/.next/standalone` 冲突，仓库 HEAD 直接构建必失败。本仓库改为 `output: 'standalone'`。 |
+| **去广告增强** | 播放器广告过滤算法追加「段号连续性」判据，修复部分源广告漏过滤。 |
+| **弹幕** | 引入 ArtPlayer 弹幕插件，播放页可开关，设置持久化。 |
+| **剧集名** | 从播放列表的 `name$url` 中提取集名，综艺的纯享版 / 先导片不再只显示纯集数。 |
+
+后三项以**构建产物补丁包**的形式提供（见 `patchpack/`），不改上游源码——这样上游更新时冲突面最小。
+
+## 快速开始
+
+```sh
+cd patchpack
+./build.sh --out mqtv:patched-$(date +%Y%m%d)
+```
+
+产出 `<out>-base`（修过配置的原始构建）与 `<out>`（打好补丁的最终镜像）。部署与配置见下方原项目文档。
+
+补丁包**按补丁片段全文匹配**定位目标文件，不依赖 chunk 文件名；上游改动了对应代码时会明确报错（退出码 2），不会静默产出坏镜像。
+
+## 与上游的关系
+
+- 上游仓库：https://github.com/MaoLikeQvQ/MQTV
+- 上游 Issues 目前关闭；**本仓库 Issues 开放**，问题与建议提到这里。
+- 本仓库每周查看一次 Issues 并评估改进。
+- 本仓库是 fork，不保证与上游同步；以本仓库 `main` 为准。
+
+## 许可
+
+AGPL-3.0-or-later，与原项目一致。二次分发或对外提供网络服务时请遵守 AGPL 的源码开放要求。
+
+---
+
+## MQTV（原项目文档）
 
 MQTV 是基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) 二次开发的在线视频聚合搜索与观看应用，使用 Next.js 15（App Router）、React、TypeScript 和 Tailwind CSS，支持点播、直播与深浅主题。
 
